@@ -1,7 +1,6 @@
 package ec.com.uce.domain.model;
 
 import java.time.LocalDate;
-
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
