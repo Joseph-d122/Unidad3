@@ -1,6 +1,11 @@
 package ec.com.uce.application.service;
 
+import java.time.LocalDate;
+
+import ec.com.uce.application.service.interceptors.MedirTiempo;
 import ec.com.uce.domain.model.Factura;
+import ec.com.uce.domain.model.Mail;
+import ec.com.uce.domain.model.Reporte;
 import ec.com.uce.infraestructure.repository.FacturaRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -12,9 +17,32 @@ public class FacturaService {
 
     @Inject
     private FacturaRepositoryImpl facturaRepositoryImpl;
+
+    @Inject
+    private ReporteService reporteService;
+
+    @Inject
+    private MailService mailService;
+
+    @MedirTiempo
     public void guardar(Factura factura){
-        factura.persist();
-        /* this.facturaRepositoryImpl.persist(factura); */
+
+        String nombreHilo= Thread.currentThread().getName();
+        System.out.println("nombre del hilo Main" + nombreHilo);
+
+        this.facturaRepositoryImpl.persist(factura);
+
+        Reporte repo = new Reporte();
+        repo.setNumero("4234234");
+        repo.setTexto("reporte de factura");
+        this.reporteService.guardarReporte(repo);
+
+        Mail mail= new Mail();
+        mail.setAsunto("Factura");
+        mail.setDestinatario("jdcondor@uce.edu.ec");
+        mail.setFechaEnvio(LocalDate.now());
+        this.mailService.guardarMail(mail);
+       
     }
 
     public Factura buscarPorId(Integer id){

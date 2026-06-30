@@ -23,6 +23,11 @@ public class Main {
 
         @Override
         public int run(String... args) {
+            
+            String nombreHilo= Thread.currentThread().getName();
+            System.out.println("nombre del hilo Main" + nombreHilo);
+            System.out.println("ID:" +Thread.currentThread().threadId());
+
             System.out.println("-----Prueba de nuevo proyecto-----");
 
             Factura factura = new Factura();
@@ -30,7 +35,7 @@ public class Main {
             factura.setNumero("0001-003");
             factura.setRUC("17234823948023");
 
-            /* this.facturaService.guardar(factura); */
+            this.facturaService.guardar(factura); 
 
             Factura fac=this.facturaService.buscarPorId(1);
 
