@@ -11,21 +11,18 @@ import jakarta.interceptor.InvocationContext;
 public class MedirTiempoInterceptor { 
 
     @AroundInvoke
-    public Object medir(InvocationContext context) throws Exception {
-        String nombreMetodo = context.getMethod().getName();
-        String nombreClase = context.getMethod().getDeclaringClass().getSimpleName();
-        String nombreHilo = Thread.currentThread().getName();
-
-        long inicio = System.currentTimeMillis();
-
-        System.out.println("Iniciando método: " + nombreClase + "." + nombreMetodo);
-        System.out.println("Hilo que atiende: " + nombreHilo);
-
-        try {
-            return context.proceed();
-        } finally {
-            long fin = System.currentTimeMillis();
-            System.out.println("Tiempo de ejecución de " + nombreMetodo + ": " + (fin - inicio) + "ms");
-        }
+    public Object medirTiempo(InvocationContext context) throws Exception {
+        long tiempoInicio = System.currentTimeMillis();
+        
+        // Ejecutar el método interceptado
+        Object resultado = context.proceed();
+        
+        long tiempoFin = System.currentTimeMillis();
+        long tiempoTotal = tiempoFin - tiempoInicio;
+        
+        Thread hiloActual = Thread.currentThread();
+        System.out.println("Método: " + context.getMethod().getName() + ", Tiempo de ejecución: " + tiempoTotal + " ms, Hilo: " + hiloActual.getName() + " (ID: " + hiloActual.getId() + ")");
+                           
+        return resultado;
     }
 }
