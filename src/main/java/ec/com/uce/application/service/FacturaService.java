@@ -29,12 +29,15 @@ public class FacturaService {
 
         String nombreHilo= Thread.currentThread().getName();
         System.out.println("nombre del hilo Main" + nombreHilo);
+        System.out.println("ID:" +Thread.currentThread().threadId());
 
         this.facturaRepositoryImpl.persist(factura);
 
         Reporte repo = new Reporte();
         repo.setNumero("4234234");
-        repo.setTexto("reporte de factura");
+        repo.setTitulo("reporte de factura");
+        repo.setFecha(LocalDate.now());
+        repo.setDescripcion("Factura - 001");
         this.reporteService.guardarReporte(repo);
 
         Mail mail= new Mail();

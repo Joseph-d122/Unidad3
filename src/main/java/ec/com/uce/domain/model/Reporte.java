@@ -1,5 +1,7 @@
 package ec.com.uce.domain.model;
 
+import java.time.LocalDate;
+
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -17,7 +19,9 @@ public class Reporte extends PanacheEntityBase{
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_reporte_generador")
     private Integer id;
     private String numero;
-    private String texto;
+    private String titulo;
+    private LocalDate fecha;
+    private String descripcion;
     public Integer getId() {
         return id;
     }
@@ -30,12 +34,25 @@ public class Reporte extends PanacheEntityBase{
     public void setNumero(String numero) {
         this.numero = numero;
     }
-    public String getTexto() {
-        return texto;
+    public String getTitulo() {
+      return titulo;
     }
-    public void setTexto(String texto) {
-        this.texto = texto;
+    public void setTitulo(String titulo) {
+      this.titulo = titulo;
     }
+    public LocalDate getFecha() {
+      return fecha;
+    }
+    public void setFecha(LocalDate fecha) {
+      this.fecha = fecha;
+    }
+    public String getDescripcion() {
+      return descripcion;
+    }
+    public void setDescripcion(String descripcion) {
+      this.descripcion = descripcion;
+    }
+    
 
 
 }
