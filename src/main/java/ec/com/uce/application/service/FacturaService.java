@@ -25,11 +25,11 @@ public class FacturaService {
     private MailService mailService;
 
     @MedirTiempo
-    public void guardar(Factura factura){
+    public void guardar(Factura factura) {
 
-        String nombreHilo= Thread.currentThread().getName();
-        System.out.println("nombre del hilo Main" + nombreHilo);
-        System.out.println("ID:" +Thread.currentThread().threadId());
+        String nombreHilo = Thread.currentThread().getName();
+        System.out.println("nombre del hilo Main: " + nombreHilo);
+        System.out.println("ID:" + Thread.currentThread().threadId());
 
         this.facturaRepositoryImpl.persist(factura);
 
@@ -40,15 +40,15 @@ public class FacturaService {
         repo.setDescripcion("Factura - 001");
         this.reporteService.guardarReporte(repo);
 
-        Mail mail= new Mail();
+        Mail mail = new Mail();
         mail.setAsunto("Factura");
         mail.setDestinatario("jdcondor@uce.edu.ec");
         mail.setFechaEnvio(LocalDate.now());
         this.mailService.guardarMail(mail);
-       
+
     }
 
-    public Factura buscarPorId(Integer id){
+    public Factura buscarPorId(Integer id) {
         return Factura.findById(id);
         /* return this.facturaRepositoryImpl.findById(id); */
     }

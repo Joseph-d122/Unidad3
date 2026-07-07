@@ -1,6 +1,7 @@
 package ec.com.uce.application.service;
 
 import java.time.LocalDate;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -16,12 +17,17 @@ import jakarta.transaction.Transactional;
 
 @Transactional
 @ApplicationScoped
-//Esta clase llama a los servicios de manera paralela
-//es decir no espera que termine un servicio para llamar al siguiente
+// Esta clase llama a los servicios de manera paralela por medio de los runables
 public class FacturaServiceParalelo {
 
     @Inject
     private FacturaRepositoryImpl facturaRepositoryImpl;
+
+    @Inject
+    private ReporteServiceTarea reporteServiceTarea;
+
+    @Inject
+    private MailServiceTarea mailServiceTarea;
 
     @Inject
     private ReporteService reporteService;
@@ -29,44 +35,47 @@ public class FacturaServiceParalelo {
     @Inject
     private MailService mailService;
 
-    //mediante la instanciacion de las clases de tarea se puede 
-    //llamar a los servicios de manera paralela
     @MedirTiempo
-    public void guardarFactura(Factura factura) {
+    public void guardarFactura(Factura factura) throws InterruptedException, ExecutionException {
 
         String nombreHilo = Thread.currentThread().getName();
-        System.out.println("nombre del hilo Main" + nombreHilo);
+        System.out.println("nombre del hilo Main: " + nombreHilo);
         System.out.println("ID:" + Thread.currentThread().threadId());
 
+        // 1. Persistir la factura en el hilo principal (funciona perfectamente)
         this.facturaRepositoryImpl.persist(factura);
 
+        // Se conserva el ExecutorService como pide el ingeniero
         ExecutorService executorService = Executors.newFixedThreadPool(2);
 
+        // 2. Preparar datos del Reporte
         Reporte repo = new Reporte();
         repo.setNumero("4234234");
         repo.setTitulo("reporte de factura");
         repo.setFecha(LocalDate.now());
         repo.setDescripcion("Factura - 001");
-        //this.reporteService.guardarReporte(repo); //ya no va al ser asincrona
-        ReporteServiceTarea reporteTarea = new ReporteServiceTarea(repo, reporteService);
-        Future<?> reporteFuture = executorService.submit(reporteTarea);
 
+        this.reporteServiceTarea.setReporte(repo);
+
+        //ReporteServiceTarea reporteTarea = new ReporteServiceTarea(repo);
+        Future<?> reporteFuture = executorService.submit(reporteServiceTarea);
+
+        // 3. Preparar datos del Mail
         Mail mail = new Mail();
         mail.setAsunto("Factura");
         mail.setDestinatario("jdcondor@uce.edu.ec");
         mail.setFechaEnvio(LocalDate.now());
-        //this.mailService.guardarMail(mail); //ya no va al ser asincrona
-        MailServiceTarea mailTarea = new MailServiceTarea(mail, mailService);
-        Future<?> mailFuture = executorService.submit(mailTarea);
 
-        //cerrrar el proceso de ejecucion de hilos
-        
+        this.mailServiceTarea.setMail(mail);
+        Future<?> mailFuture = executorService.submit(mailServiceTarea);
+
         try {
+            // El uso de los throws en la firma del método es para estas dos líneas obligatoriamente
             reporteFuture.get();
             mailFuture.get();
-        } catch (Exception e) {
+        } finally {
+            // Es vital asegurar el cierre del pool manual en un bloque finally
             executorService.shutdown();
-        } 
-
+        }
     }
 }

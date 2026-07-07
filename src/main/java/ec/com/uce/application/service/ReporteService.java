@@ -8,14 +8,14 @@ import jakarta.transaction.Transactional;
 @ApplicationScoped
 public class ReporteService {
 
-    public void guardarReporte(Reporte reporte){
-        String nombreHilo= Thread.currentThread().getName();
-        System.out.println("nombre del hilo Reporte" + nombreHilo);
-        System.out.println("ID:" +Thread.currentThread().threadId());
+    public void guardarReporte(Reporte reporte) {
+        String nombreHilo = Thread.currentThread().getName();
+        System.out.println("nombre del hilo Reporte: " + nombreHilo);
+        System.out.println("ID:" + Thread.currentThread().threadId());
         reporte.persist();
     }
 
-    public Reporte buscarReporteporId(Integer id){
+    public Reporte buscarReporteporId(Integer id) {
         return Reporte.findById(id);
     }
 }
