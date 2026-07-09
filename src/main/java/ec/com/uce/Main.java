@@ -1,8 +1,10 @@
 package ec.com.uce;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import ec.com.uce.application.service.EstudianteService;
+import ec.com.uce.domain.model.Auditoria;
 import ec.com.uce.domain.model.Estudiante;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
