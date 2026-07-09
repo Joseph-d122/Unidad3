@@ -1,2 +1,5 @@
 Fecha: 2026-07-09T00:12:35.188319071
 Acción: eliminar
+Fecha: 2026-07-08T19:33:44.098084400
+Acción: eliminar
+Datos: 2

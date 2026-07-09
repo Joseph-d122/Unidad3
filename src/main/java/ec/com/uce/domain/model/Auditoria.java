@@ -1,6 +1,7 @@
 package ec.com.uce.domain.model;
 
 import java.time.LocalDateTime;
+
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -23,7 +24,7 @@ public class Auditoria extends PanacheEntityBase {
     @Column(name = "audi_metodo")
     private String metodo;
 
-    @Column(name = "audi_argumentos")
+    @Column(name = "audi_argumentos", columnDefinition = "TEXT")
     private String argumentos;
 
     @Column(name = "audi_tiempo_ms")

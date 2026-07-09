@@ -2,3 +2,9 @@ Fecha: 2026-07-09T00:12:34.957639713
 Acción: crear
 Fecha: 2026-07-09T00:12:35.151809555
 Acción: actualizar
+Fecha: 2026-07-08T19:33:44.061552700
+Acción: crear
+Datos: Estudiante [id=2, nombre=Joseph, apellido=Condor]
+Fecha: 2026-07-08T19:33:44.091576700
+Acción: actualizar
+Datos: Estudiante [id=2, nombre=Joseph Actualizado, apellido=Condor]

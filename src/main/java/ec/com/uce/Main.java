@@ -1,11 +1,11 @@
 package ec.com.uce;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import ec.com.uce.application.service.EstudianteService;
-import ec.com.uce.domain.model.Auditoria;
-import ec.com.uce.domain.model.Estudiante;
+import ec.com.uce.application.service.ReporteService;
+import ec.com.uce.domain.model.Reporte;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -23,28 +23,22 @@ public class Main {
         @Inject
         private EstudianteService estudianteService;
 
+        @Inject
+        private ReporteService reporteService;
+
         @Override
         public int run(String... args) throws Exception {
             
-            String nombreHilo = Thread.currentThread().getName();
-            System.out.println("nombre del hilo Main: " + nombreHilo);
-            System.out.println("ID:" + Thread.currentThread().threadId());
+            List<Reporte> lista = new ArrayList<>();
 
-            Estudiante estudiante = new Estudiante();
-            estudiante.setNombre("Joseph");
-            estudiante.setApellido("Condor");
-            estudiante.setGenero("Masculino");
-            estudiante.setFechaNacimiento(LocalDate.of(2000, 12, 12));
-            
-            this.estudianteService.crear(estudiante);
-            System.out.println("Estudiante creado con ID: " + estudiante.getId());
+            for(int i=0; i<10; i++){
+                Reporte r1 = new Reporte();
+                r1.setNumero("2323123");
+                r1.setTexto("Texto de Prueba" + i);
+                lista.add(r1);
+            }
 
-            estudiante.setNombre("Joseph Actualizado");
-            this.estudianteService.actualizar(estudiante);
-            System.out.println("Estudiante actualizado");
-
-            this.estudianteService.eliminar(estudiante.getId());
-            System.out.println("Estudiante eliminado");
+            this.reporteService.guardarListaReportes(lista);
 
             return 0;
         }
