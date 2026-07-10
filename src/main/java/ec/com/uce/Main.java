@@ -3,9 +3,8 @@ package ec.com.uce;
 import java.util.ArrayList;
 import java.util.List;
 
-import ec.com.uce.application.service.EstudianteService;
-import ec.com.uce.application.service.ReporteService;
-import ec.com.uce.domain.model.Reporte;
+import ec.com.uce.application.service.ProductoService;
+import ec.com.uce.domain.model.Producto;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -21,24 +20,26 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private EstudianteService estudianteService;
-
-        @Inject
-        private ReporteService reporteService;
+        private ProductoService productoService;
 
         @Override
         public int run(String... args) throws Exception {
             
-            List<Reporte> lista = new ArrayList<>();
+            List<Producto> listaProductos = new ArrayList<>();
+            System.out.println("Generando 500 registros de Producto...");
 
-            for(int i=0; i<10; i++){
-                Reporte r1 = new Reporte();
-                r1.setNumero("2323123");
-                r1.setTexto("Texto de Prueba" + i);
-                lista.add(r1);
+            for(int i = 1; i <= 500; i++) {
+                Producto p = new Producto();
+                p.setNombre("Producto " + i);
+                p.setPrecio(10.50 + (i * 0.5));
+                p.setCategoria(i % 2 == 0 ? "Electrónica" : "Hogar"); 
+                p.setStock(100 + i);
+                
+                listaProductos.add(p);
             }
 
-            this.reporteService.guardarListaReportes(lista);
+            this.productoService.guardarLoteProductos(listaProductos);
+            System.out.println("¡Inserción completada!");
 
             return 0;
         }
