@@ -31,7 +31,7 @@ public class Main {
             
             List<Reporte> lista = new ArrayList<>();
 
-            for(int i=0; i<10; i++){
+            for(int i=0; i<100000; i++){
                 Reporte r1 = new Reporte();
                 r1.setNumero("2323123");
                 r1.setTexto("Texto de Prueba" + i);
@@ -39,7 +39,8 @@ public class Main {
             }
 
             this.reporteService.guardarListaReportes(lista);
-
+            //this.reporteService.guardarListaReportesParalelo(lista);
+ 
             return 0;
         }
     }
