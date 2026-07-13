@@ -3,7 +3,9 @@ package ec.com.uce;
 import java.util.ArrayList;
 import java.util.List;
 
+import ec.com.uce.application.service.EstudianteService;
 import ec.com.uce.application.service.ProductoService;
+import ec.com.uce.application.service.ReporteService;
 import ec.com.uce.domain.model.Producto;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -20,27 +22,29 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
+        private EstudianteService estudianteService;
+
+        @Inject
         private ProductoService productoService;
 
         @Override
         public int run(String... args) throws Exception {
             
-            List<Producto> listaProductos = new ArrayList<>();
-            System.out.println("Generando 500 registros de Producto...");
+            List<Producto> lista = new ArrayList<>();
 
-            for(int i = 1; i <= 500; i++) {
-                Producto p = new Producto();
-                p.setNombre("Producto " + i);
-                p.setPrecio(10.50 + (i * 0.5));
-                p.setCategoria(i % 2 == 0 ? "Electrónica" : "Hogar"); 
-                p.setStock(100 + i);
-                
-                listaProductos.add(p);
+            System.out.println("Generando 500,000 registros en memoria...");
+            for(int i = 0; i < 500000; i++){
+                Producto p1 = new Producto();
+                p1.setNombre("Producto " + i);
+                p1.setCategoria("Producto carnico");
+                lista.add(p1);
             }
 
-            this.productoService.guardarLoteProductos(listaProductos);
-            System.out.println("¡Inserción completada!");
-
+            System.out.println("Iniciando inserción Fork-Join");
+            
+            //this.productoService.guardarListaProductos(lista);
+            this.productoService.guardarListaProductosParalelo(lista);
+ 
             return 0;
         }
     }

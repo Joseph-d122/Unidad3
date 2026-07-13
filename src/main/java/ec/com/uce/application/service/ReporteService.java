@@ -17,12 +17,12 @@ public class ReporteService {
         System.out.println("nombre del hilo Reporte" + nombreHilo);
         System.out.println("ID:" +Thread.currentThread().threadId());
         
-        try{
+        /* try{
             Thread.sleep(2000);
         }catch(Exception e){
        
         }
-        reporte.persist();
+        reporte.persist(); */
     }
 
     @Auditar
